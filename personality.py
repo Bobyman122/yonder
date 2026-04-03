@@ -8,6 +8,7 @@ class State(enum.Enum):
     FOLLOWING = "following"
     IDLE = "idle"
     BUMPING = "bumping"
+    PASSING_THROUGH = "passing_through"
 
 
 class PersonalityController:
@@ -20,7 +21,7 @@ class PersonalityController:
         self._idle_duration = random.randint(100, 200)
         self._wander_duration = random.randint(150, 300)
 
-    def update(self, cursor_pos: tuple, owl_pos: tuple, is_at_edge: bool) -> State:
+    def update(self, cursor_pos: tuple, owl_pos: tuple, is_at_edge: bool, desktop_full: bool = False) -> State:
         self._ticks_in_state += 1
 
         if self.state == State.BUMPING:
@@ -28,8 +29,17 @@ class PersonalityController:
                 self._transition(State.WANDERING)
             return self.state
 
+        if self.state == State.PASSING_THROUGH:
+            if not desktop_full:
+                self._transition(State.WANDERING)
+            return self.state
+
         if is_at_edge:
             self._transition(State.BUMPING)
+            return self.state
+
+        if desktop_full:
+            self._transition(State.PASSING_THROUGH)
             return self.state
 
         dist = math.hypot(cursor_pos[0] - owl_pos[0], cursor_pos[1] - owl_pos[1])

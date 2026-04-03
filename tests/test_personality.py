@@ -51,3 +51,33 @@ def test_idle_transitions_to_following_when_cursor_nearby():
     p._transition(State.IDLE)
     state = p.update(cursor_pos=(100.0, 100.0), owl_pos=(100.0, 100.0), is_at_edge=False)
     assert state == State.FOLLOWING
+
+
+def test_passing_through_state_exists():
+    assert State.PASSING_THROUGH is not None
+
+
+def test_transitions_to_passing_through_when_desktop_full():
+    p = PersonalityController()
+    state = p.update(cursor_pos=(9999.0, 9999.0), owl_pos=(500.0, 500.0), is_at_edge=False, desktop_full=True)
+    assert state == State.PASSING_THROUGH
+
+
+def test_passing_through_exits_when_desktop_not_full():
+    p = PersonalityController()
+    p._transition(State.PASSING_THROUGH)
+    state = p.update(cursor_pos=(9999.0, 9999.0), owl_pos=(500.0, 500.0), is_at_edge=False, desktop_full=False)
+    assert state == State.WANDERING
+
+
+def test_passing_through_does_not_follow_cursor():
+    p = PersonalityController()
+    p._transition(State.PASSING_THROUGH)
+    state = p.update(cursor_pos=(100.0, 100.0), owl_pos=(100.0, 100.0), is_at_edge=False, desktop_full=True)
+    assert state == State.PASSING_THROUGH
+
+
+def test_existing_update_still_works_without_desktop_full_arg():
+    p = PersonalityController()
+    state = p.update(cursor_pos=(9999.0, 9999.0), owl_pos=(500.0, 500.0), is_at_edge=False)
+    assert state == State.WANDERING
