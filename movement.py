@@ -78,7 +78,13 @@ class MovementEngine:
         new_x = self.x + self._dx
         new_y = self.y + self._dy
 
-        if windows and state not in (State.PASSING_THROUGH, State.BUMPING):
+        if windows and state == State.PASSING_THROUGH:
+            owl_rect = (new_x, new_y, self.owl_width, self.owl_height)
+            for w in windows:
+                if self._rects_overlap(owl_rect, w.rect):
+                    self._collision_app = w.app
+                    break
+        elif windows and state not in (State.BUMPING,):
             new_x, new_y = self._avoid_obstacles(new_x, new_y, windows)
 
         if state == State.WANDERING:

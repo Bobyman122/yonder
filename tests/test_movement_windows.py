@@ -57,6 +57,15 @@ def test_rects_overlap_touching_edges_not_overlapping():
     assert m._rects_overlap((0, 0, 100, 100), (100, 0, 100, 100)) is False
 
 
+def test_collision_app_set_when_passing_through_window():
+    m = MovementEngine(x=510.0, y=300.0, screen_width=1920, screen_height=1080)
+    m._dx = 2.0
+    m._dy = 0.0
+    windows = [_window(500, 250, 400, 400, app="Chrome")]
+    m.update(State.PASSING_THROUGH, (960.0, 540.0), windows=windows)
+    assert m.collision_app == "Chrome"
+
+
 def test_existing_update_still_works_without_windows_arg():
     m = MovementEngine(x=500.0, y=500.0, screen_width=1920, screen_height=1080)
     x, y, direction = m.update(State.WANDERING, (960.0, 540.0))
