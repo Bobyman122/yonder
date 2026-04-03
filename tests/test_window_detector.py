@@ -81,3 +81,18 @@ def test_is_desktop_full_true_when_heavily_covered():
     detector._windows = [WindowInfo((0, 25, 1920, 1050), "Chrome", "Tab")]
     detector._lock = threading.Lock()
     assert detector.is_desktop_full() is True
+
+
+def test_is_desktop_full_does_not_double_count_overlapping_windows():
+    import threading
+    detector = WindowDetector.__new__(WindowDetector)
+    detector.screen_width = 1920
+    detector.screen_height = 1080
+    # Two windows at same position — union == one window, not two
+    # A 300x300 window covers ~5.9% of 1920x1055 usable area
+    detector._windows = [
+        WindowInfo((0, 25, 300, 300), "App1", ""),
+        WindowInfo((0, 25, 300, 300), "App2", ""),
+    ]
+    detector._lock = threading.Lock()
+    assert detector.is_desktop_full() is False

@@ -34,10 +34,29 @@ class WindowDetector:
 
     def is_desktop_full(self) -> bool:
         windows = self.get_windows()
+        if not windows:
+            return False
         usable_area = self.screen_width * (self.screen_height - self.MENU_BAR_HEIGHT)
         if not usable_area:
             return False
-        covered = sum(w.rect[2] * w.rect[3] for w in windows)
+        xs = sorted(set(
+            [0, self.screen_width] +
+            [x for w in windows for x in (w.rect[0], w.rect[0] + w.rect[2])]
+        ))
+        ys = sorted(set(
+            [self.MENU_BAR_HEIGHT, self.screen_height] +
+            [y for w in windows for y in (w.rect[1], w.rect[1] + w.rect[3])]
+        ))
+        covered = 0
+        for i in range(len(xs) - 1):
+            for j in range(len(ys) - 1):
+                cx = (xs[i] + xs[i + 1]) / 2
+                cy = (ys[j] + ys[j + 1]) / 2
+                for w in windows:
+                    wx, wy, ww, wh = w.rect
+                    if wx <= cx < wx + ww and wy <= cy < wy + wh:
+                        covered += (xs[i + 1] - xs[i]) * (ys[j + 1] - ys[j])
+                        break
         return covered / usable_area > self.DESKTOP_FULL_THRESHOLD
 
     def _poll_loop(self):
