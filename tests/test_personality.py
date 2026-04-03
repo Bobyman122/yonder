@@ -1,4 +1,3 @@
-import pytest
 from personality import PersonalityController, State
 
 
