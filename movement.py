@@ -47,6 +47,9 @@ class MovementEngine:
             if dist > 5:
                 self._dx = (dx / dist) * self.speed
                 self._dy = (dy / dist) * self.speed
+            else:
+                self._dx = 0.0
+                self._dy = 0.0
             self.direction = "right" if self._dx >= 0 else "left"
 
         elif state == State.WANDERING:
@@ -63,6 +66,15 @@ class MovementEngine:
             self._dy = 0.0
             return self.x, self.y, self.direction
 
-        self.x = max(0.0, min(self.screen_width - self.owl_width, self.x + self._dx))
-        self.y = max(0.0, min(self.screen_height - self.owl_height, self.y + self._dy))
+        new_x = self.x + self._dx
+        new_y = self.y + self._dy
+        # Reflect wandering velocity when hitting walls to prevent wall-stall
+        if state == State.WANDERING:
+            if new_x <= 0 or new_x >= self.screen_width - self.owl_width:
+                self._dx = -self._dx
+            if new_y <= 0 or new_y >= self.screen_height - self.owl_height:
+                self._dy = -self._dy
+            self.direction = "right" if self._dx >= 0 else "left"
+        self.x = max(0.0, min(self.screen_width - self.owl_width, new_x))
+        self.y = max(0.0, min(self.screen_height - self.owl_height, new_y))
         return self.x, self.y, self.direction
