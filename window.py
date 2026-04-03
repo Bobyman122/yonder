@@ -53,7 +53,7 @@ class YonderWindow(QLabel):
         self.setText(frame)
         self.adjustSize()
         self.move(int(x), int(y))
-        self._tick += 1
+        self._tick = (self._tick + 1) % 240  # LCM of all animation cycles
 
     def contextMenuEvent(self, event):
         menu = QMenu(self)

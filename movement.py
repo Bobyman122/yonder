@@ -31,13 +31,13 @@ class MovementEngine:
     def update(self, state: State, cursor_pos: tuple) -> tuple:
         if state == State.BUMPING:
             if self.x <= 0:
-                self._dx = abs(self._dx)
+                self._dx = max(abs(self._dx), self.speed * 0.7)
             elif self.x >= self.screen_width - self.owl_width:
-                self._dx = -abs(self._dx)
+                self._dx = -max(abs(self._dx), self.speed * 0.7)
             if self.y <= 0:
-                self._dy = abs(self._dy)
+                self._dy = max(abs(self._dy), self.speed * 0.7)
             elif self.y >= self.screen_height - self.owl_height:
-                self._dy = -abs(self._dy)
+                self._dy = -max(abs(self._dy), self.speed * 0.7)
             self.direction = "right" if self._dx >= 0 else "left"
 
         elif state == State.FOLLOWING:
