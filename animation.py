@@ -43,6 +43,16 @@ FRAMES = {
             " {-,-}\n ( ! )\n  d b ",
         ],
     },
+    State.PASSING_THROUGH: {
+        "right": [
+            " {>_<}\n |)  )\n -\"-\"-",
+            ' {>_<}\n |)  )\n .".".',
+        ],
+        "left": [
+            " {<_<}\n (  (|\n -\"-\"-",
+            ' {<_<}\n (  (|\n .".".',
+        ],
+    },
 }
 
 TICKS_PER_FRAME = {
@@ -50,6 +60,7 @@ TICKS_PER_FRAME = {
     State.FOLLOWING: 8,
     State.IDLE: 20,
     State.BUMPING: 4,
+    State.PASSING_THROUGH: 8,
 }
 
 

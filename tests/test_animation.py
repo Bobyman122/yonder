@@ -41,3 +41,12 @@ def test_left_and_right_walking_are_different():
     right = engine.get_frame(State.WANDERING, "right", tick=0)
     left = engine.get_frame(State.WANDERING, "left", tick=0)
     assert right != left
+
+
+def test_passing_through_returns_frame():
+    from personality import State
+    engine = AnimationEngine()
+    for direction in ["left", "right"]:
+        frame = engine.get_frame(State.PASSING_THROUGH, direction, tick=0)
+        assert isinstance(frame, str)
+        assert len(frame) > 0
